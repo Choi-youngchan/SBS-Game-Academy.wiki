@@ -36,4 +36,39 @@ for (int i = 1; i <= 3; i++)
 ## While문
 #### 특정 조건을 만족할 때까지 계속해서 주어진 명령문을 실행하는 반복문이다.
 #### while문의 경우 위에서 아래로 실행되며, 아래에 있는 명령문의 실행이 다 끝나면 다시 위에 있는 명령문으로 돌아가서 반복하는 구조이다.
+~~~
+int count = 5;
 
+while (count > 0)
+{
+    Console.Write(count);
+    count--;
+}
+~~~
+54321이 출력된다.
+## do-while문
+#### 조건과 상관없이 한 번의 작업을 수행한 다음 조건에 따라 명령문을 실행하는 반복문이다.
+~~~
+int count = 5;
+do
+{
+    Console.Write(count);
+    count--;
+}
+while (count > 0 && count < 5);
+~~~
+54321이 출력된다.
+## continue
+#### 해당하는 조건문만 실행하지 않고, 반복문은 이어서 실행하는 제어문이다.
+~~~
+for( int i = 1; i <= 5; i++)
+{
+    if(i == 3)
+    {
+        continue;
+    }
+
+    Console.Write(i + " ");
+}
+~~~
+1 2 4 5 가 출력된다.
