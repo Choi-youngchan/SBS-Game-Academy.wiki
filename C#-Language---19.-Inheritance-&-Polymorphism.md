@@ -17,6 +17,47 @@ class 자식 클래스 : 부모 클래스
 #### 여러 개의 서로 다른 객체가 동일한 기능을 서로 다른 방법으로 처리할 수 있는 작업입니다.
 ### 함수의 오버로딩
 #### 같은 이름의 함수를 매개변수의 자료형과 매개변수의 수로 구분하여 여러 개를 선언할 수 있는 기능이다.
+#### 함수의 오버로딩의 경우 함수의 매개 변수에 전달하는 인수의 형태를 보고 호출하므로, 반환형으로 함수의 오버로딩은 생성할 수 없다.
+~~~
+namespace Program
+{
+    internal class Program
+    {
+        static void Process(char x)
+        {
+            Console.WriteLine(x + "x(char) 의 값이 처리되었습니다.");
+        }
+        static void Process(int x)
+        {
+            Console.WriteLine(x + "x(int) 의 값이 처리되었습니다.");
+        }
+        static void Process(float x)
+        {
+            Console.WriteLine(x + "x(float) 의 값이 처리되었습니다.");
+        }
+        static void Process(string x)
+        {
+            Console.WriteLine(x + "x(string) 의 값이 처리되었습니다.");
+        }
+        static void Process(int x, int y)
+        {
+            Console.WriteLine(x + "x(int) 의 값이 처리되었습니다.");
+            Console.WriteLine(y + "y(int) 의 값이 처리되었습니다.");
+        }
+
+
+        static void Main(string[] args)
+            {
+              Process(10);
+              Process(3);
+              Process(3.55f);
+              Process("A");
+              Process(1,5);
+            }
+        }
+}
+~~~
+
 ### 함수의 오버라이딩
 #### 상위 클래스에 있는 함수를 하위 클래스에서 재정의하여 사용하는 기능이다.
 #### 함수의 오버라이드는 상속관계에서만 이루어지며, 하위클래스에서 함수를 재정의할 때 상위클래스의 함수형태와 일치해야 한다.
