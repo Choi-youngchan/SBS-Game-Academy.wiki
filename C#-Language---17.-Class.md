@@ -71,6 +71,84 @@ GameObject의 생성자를 만들어 x,y,z에 값을 넣어보았다. 생성자�
 
 ## 복사 생성자
 #### 같은 객체를 복사하여 생성시킬 때 호출되는 생성자이다.
-#### 복사 생성자를 정의하지 않고 객체를 복사하게 되면 기본 복사 생성자가 호출되기 때문에 얕은 복사로 객체가 복사된다.
+#### C++에서는 복사 생성자를 정의하지 않고 객체를 복사하게 되면 기본 복사 생성자가 호출되기 때문에 얕은 복사로 객체가 복사되지만
+#### C#에서는 복사 생성자를 정의하여야만 동작한다.
 ### 얕은 복사
+#### 객체를 복사할 때 주소 값을 복사하여 같은 메모리를 가리키게 하는 복사이다
+#### 얕은 복사의 경우 같은 객체가 서로 같은 메모리 공간을 참조하고 있기 때문에 
+#### 하나의 객체로 값을 변경하게 되면 서로 참조된 객체도 함께 영향을 받는다.
 ### 깊은 복사
+#### 객체를 복사할 때, 참조 값이 아닌 인스턴스 자체를 새로 복사하여 서로 다른 메모리를 생성하는 복사이다.
+~~~
+namespace Program
+{
+    internal class Program
+    {
+        public class Unit // Unit클래스 정의
+        {
+            private int health;
+            private string name;
+
+            private int[] attack;
+
+            public Unit(int health, string name) // 생성자 정의
+            {
+                this.health = health;
+                this.name = name;
+
+                attack = new int[3];
+            }
+
+            public Unit(Unit unit) // 복사생성자 정의
+            {
+                health = unit.health;
+                name = unit.name;
+                attack = new int[3];
+            }
+            public void Show() // health변수와 name변수, attack배열을 출력하는 함수
+            {
+                Console.WriteLine("health : " + health);
+                Console.WriteLine("name : " + name);
+
+                for (int i = 0; i < attack.Length; i++)
+                {
+                    Console.WriteLine("attack[" + i + "]" + ":" + attack[i]);
+
+                }
+            }
+            public void SetData(int value) // attack배열의 0번째인덱스의 값을 설정하는 함수
+            {
+                attack[0] = value;
+            }
+
+
+
+            static void Main(string[] args)
+            {
+                Unit Slime1 = new Unit(20, "Slime");
+                Slime1.SetData(10);
+
+                Unit Slime2 = Slime1;
+                Slime2.SetData(20);
+                Slime1.Show();
+                Slime2.Show();
+                // 얕은 복사로 객체를 복사
+                Unit skeleton1 = new Unit(30, "Skeleton");
+                Unit skeleton2 = new Unit(skeleton1);
+
+                skeleton1.SetData(10);
+                skeleton2.SetData(20);
+
+                skeleton1.Show();
+                skeleton2.Show();
+                // 깊은 복사로 객체를 복사
+            }
+        }
+    }
+}
+~~~
+Slime1객체를 생성하고 attack값을 10으로 설정 후 얕은 복사로 복사한 객체 Slime2의 attack값을 20으로 설정하였다.
+
+그리고 Slime1과 Slime2를 출력해보니 Slime1과 Slime2의 attack값이 20으로 동일한 것을 볼 수 있다.
+
+하지만 Skeleton의 경우 깊은 복사로 복사를 하였기 때문에 skeleton1과 skeleton2의 attack값이 다른 것을 볼 수 있다.
